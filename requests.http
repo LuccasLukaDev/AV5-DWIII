@@ -1,0 +1,42 @@
+### Login (Toyota - CIO)
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{ "username": "toyota.cio", "senha": "toyota123" }
+
+> {% client.global.set("token", response.body.token); %}
+
+### Clientes por empresa
+GET http://localhost:8081/clientes
+Authorization: Bearer {{token}}
+
+### Clientes de uma loja
+GET http://localhost:8081/empresas/1/clientes
+Authorization: Bearer {{token}}
+
+### Funcionários por empresa
+GET http://localhost:8082/funcionarios
+Authorization: Bearer {{token}}
+
+### Catálogo (mercadorias e serviços) por empresa
+GET http://localhost:8083/catalogo
+Authorization: Bearer {{token}}
+
+### Vendas no período
+GET http://localhost:8084/empresas/1/vendas?inicio=2026-10-01&fim=2026-12-31
+Authorization: Bearer {{token}}
+
+### Somente serviços vendidos no período
+GET http://localhost:8084/vendas?inicio=2026-01-01&fim=2026-12-31&tipo=SERVICO
+Authorization: Bearer {{token}}
+
+### Veículos atendidos
+GET http://localhost:8085/veiculos
+Authorization: Bearer {{token}}
+
+### Deve dar 403 (loja 3 é Volkswagen)
+GET http://localhost:8085/empresas/3/veiculos
+Authorization: Bearer {{token}}
+
+### Sem token deve dar 401
+GET http://localhost:8081/clientes
